@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
 import { AuthProvider } from './context/AuthContext';
@@ -26,7 +27,7 @@ export default function App() {
     <ThemeProvider>
       <ToastProvider>
         <AuthProvider>
-          <BrowserRouter basename="/Threads">
+          <BrowserRouter>
             <Routes>
               {/* Public Authentication Routes */}
               <Route path="/login" element={<Login />} />

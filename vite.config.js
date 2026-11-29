@@ -4,8 +4,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
 
-  // GitHub Pages repository path
-  base: '/Threads/',
+  base: '/',
 
   server: {
     port: 5173,
