@@ -36,8 +36,8 @@ jobs:
       - name: Build React application
         run: npm run build
         env:
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_URL: https://sincwpitgusrzvgcwyio.supabase.co
+          VITE_SUPABASE_ANON_KEY: sb_publishable_T4L9M3mrGPjFCXj9JpPNnQ_j-MyjdGY
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -60,3 +60,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        
