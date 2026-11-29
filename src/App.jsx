@@ -1,7 +1,9 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
+
 import AuthGuard from './components/AuthGuard';
 import AppLayout from './components/AppLayout';
 import ToastContainer from './components/ToastContainer';
@@ -13,6 +15,7 @@ import Messages from './pages/Messages';
 import Profile from './pages/Profile';
 import Settings from './pages/Settings';
 import PostDetail from './pages/PostDetail';
+
 import Login from './pages/Login';
 import Register from './pages/Register';
 import ForgotPassword from './pages/ForgotPassword';
@@ -23,7 +26,7 @@ export default function App() {
     <ThemeProvider>
       <ToastProvider>
         <AuthProvider>
-          <BrowserRouter>
+          <BrowserRouter basename="/Threads">
             <Routes>
               {/* Public Authentication Routes */}
               <Route path="/login" element={<Login />} />
@@ -49,9 +52,10 @@ export default function App() {
                 <Route path="/post/:postId" element={<PostDetail />} />
               </Route>
 
-              {/* Fallback */}
+              {/* Fallback Route */}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
+
             <ToastContainer />
           </BrowserRouter>
         </AuthProvider>
