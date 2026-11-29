@@ -1,5 +1,0 @@
-# Query: signInWithOAuth
-# ContextLines: 1
-
-const { data, error } = await supabase.auth.signInWithOAuth({
-  provider: 'google',

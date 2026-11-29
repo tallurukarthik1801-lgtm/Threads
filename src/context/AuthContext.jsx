@@ -25,6 +25,12 @@ export function AuthProvider({ children }) {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  // THREADLY BASE URL
+  const getRedirectUrl = (path = '') => {
+    const baseUrl = import.meta.env.BASE_URL;
+    return `${window.location.origin}${baseUrl}${path}`;
+  };
+
   // LOAD USER PROFILE
   const loadProfile = useCallback(async (userId) => {
     if (!userId) {
@@ -180,10 +186,12 @@ export function AuthProvider({ children }) {
       throw new Error('Supabase is not configured. Check your .env file.');
     }
 
+    const redirectUrl = getRedirectUrl();
+
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${window.location.origin}/`,
+        redirectTo: redirectUrl,
         queryParams: {
           access_type: 'offline',
           prompt: 'select_account',
@@ -202,10 +210,12 @@ export function AuthProvider({ children }) {
       throw new Error('Sign in before linking a Google account.');
     }
 
+    const redirectUrl = getRedirectUrl('settings');
+
     const { data, error } = await supabase.auth.linkIdentity({
       provider: 'google',
       options: {
-        redirectTo: `${window.location.origin}/settings`,
+        redirectTo: redirectUrl,
       },
     });
 
@@ -281,7 +291,7 @@ export function AuthProvider({ children }) {
       email: cleanEmail,
       password,
       options: {
-        emailRedirectTo: `${window.location.origin}/`,
+        emailRedirectTo: getRedirectUrl(),
         data: {
           full_name: fullName.trim(),
           username: normalizedUsername,
@@ -323,7 +333,7 @@ export function AuthProvider({ children }) {
     const { error } = await supabase.auth.resetPasswordForEmail(
       email.trim().toLowerCase(),
       {
-        redirectTo: `${window.location.origin}/reset-password`,
+        redirectTo: getRedirectUrl('reset-password'),
       }
     );
 
