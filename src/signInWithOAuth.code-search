@@ -1,17 +1,5 @@
 # Query: signInWithOAuth
 # ContextLines: 1
 
-
-
-const handleGoogleLogin = async () => {
-  const { error } = await supabase.auth.signInWithOAuth({
-    provider: 'google',
-    options: {
-      redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}`
-    }
-  })
-
-  if (error) {
-    console.error('Google login error:', error.message)
-  }
-}
+const { data, error } = await supabase.auth.signInWithOAuth({
+  provider: 'google',
