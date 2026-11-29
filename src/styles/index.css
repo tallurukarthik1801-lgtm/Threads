@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-white text-neutral-900 dark:bg-[#0a0a0a] dark:text-neutral-100 font-sans;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* Custom subtle scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-300 dark:bg-neutral-800 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neutral-400 dark:bg-neutral-700;
+  }
+}
+
+@layer utilities {
+  .thread-border {
+    @apply border-neutral-200 dark:border-neutral-800;
+  }
+
+  .thread-card {
+    @apply bg-white dark:bg-[#121212] border border-neutral-200 dark:border-neutral-800 rounded-2xl;
+  }
+
+  .thread-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-black font-semibold px-4 py-2 text-sm hover:opacity-90 active:scale-[0.98] transition-all disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .thread-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-neutral-200 dark:border-neutral-800 bg-transparent text-neutral-900 dark:text-neutral-100 font-medium px-4 py-2 text-sm hover:bg-neutral-100 dark:hover:bg-neutral-900 active:scale-[0.98] transition-all disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .thread-input {
+    @apply w-full rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#141414] px-3.5 py-2.5 text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-neutral-900/15 dark:focus:ring-white/20 focus:border-neutral-400 dark:focus:border-neutral-600 transition-all;
+  }
+}
